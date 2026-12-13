@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 800" width="400" height="800">
+  <!-- Phone Shell -->
+  <rect x="10" y="10" width="380" height="780" rx="36" ry="36" fill="#1E1E2C" stroke="#33334D" stroke-width="6"/>
+  <!-- Screen Area -->
+  <rect x="20" y="40" width="360" height="720" rx="20" ry="20" fill="#121212"/>
+  <!-- Status Bar -->
+  <text x="35" y="62" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="12">12:00</text>
+  <circle cx="340" cy="58" r="4" fill="#FFFFFF"/>
+  <rect x="350" y="54" width="16" height="8" rx="2" fill="#FFFFFF"/>
+
+  <!-- App Header -->
+  <text x="200" y="100" fill="#BB86FC" font-family="Roboto, sans-serif" font-size="20" font-weight="bold" text-anchor="middle">Android WorkManager Demo</text>
+  <text x="200" y="120" fill="#A0A0A0" font-family="Roboto, sans-serif" font-size="11" text-anchor="middle">Prikaz zanesljive obdelave v ozadju (Jetpack WorkManager)</text>
+
+  <!-- Card 1: Constraints -->
+  <rect x="35" y="140" width="330" height="100" rx="12" fill="#1E1E1E" stroke="#2C2C2C" stroke-width="1.5"/>
+  <text x="50" y="165" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="14" font-weight="bold">Pogoji izvajanja (Constraints)</text>
+  <!-- Checkbox 1 -->
+  <rect x="50" y="180" width="16" height="16" rx="3" fill="#BB86FC"/>
+  <path d="M54 188 L58 192 L63 183" stroke="#000000" stroke-width="2" fill="none"/>
+  <text x="75" y="193" fill="#E0E0E0" font-family="Roboto, sans-serif" font-size="12">Zahtevaj internetno povezavo (Network)</text>
+  <!-- Checkbox 2 -->
+  <rect x="50" y="208" width="16" height="16" rx="3" fill="none" stroke="#A0A0A0" stroke-width="2"/>
+  <text x="75" y="221" fill="#E0E0E0" font-family="Roboto, sans-serif" font-size="12">Zahtevaj polnjenje baterije (Charging)</text>
+
+  <!-- Card 2: Work Actions -->
+  <rect x="35" y="252" width="330" height="230" rx="12" fill="#1E1E1E" stroke="#2C2C2C" stroke-width="1.5"/>
+  <text x="50" y="275" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="14" font-weight="bold">Možnosti izvajanja opravil</text>
+
+  <!-- Btn 1 -->
+  <rect x="50" y="288" width="300" height="32" rx="8" fill="#BB86FC"/>
+  <text x="200" y="309" fill="#000000" font-family="Roboto, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">1. Zaženi Enkratno Opravilo</text>
+
+  <!-- Btn 2 -->
+  <rect x="50" y="328" width="300" height="32" rx="8" fill="#3700B3"/>
+  <text x="200" y="349" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">2. Zaženi Verigo Opravil (Chaining)</text>
+
+  <!-- Btn 3 & 4 -->
+  <rect x="50" y="368" width="144" height="32" rx="8" fill="none" stroke="#CF6679" stroke-width="1.5"/>
+  <text x="122" y="389" fill="#CF6679" font-family="Roboto, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">3. Napaka</text>
+
+  <rect x="206" y="368" width="144" height="32" rx="8" fill="none" stroke="#BB86FC" stroke-width="1.5"/>
+  <text x="278" y="389" fill="#BB86FC" font-family="Roboto, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">4. Ponovitev</text>
+
+  <!-- Btn 5 -->
+  <rect x="50" y="408" width="300" height="32" rx="8" fill="#2C2C3E"/>
+  <text x="200" y="429" fill="#BB86FC" font-family="Roboto, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">5. Periodično Opravilo (15 min)</text>
+
+  <!-- Btn 6 -->
+  <text x="200" y="465" fill="#CF6679" font-family="Roboto, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">6. Prekliči Vsa Opravila</text>
+
+  <!-- Card 3: Work Status & Log -->
+  <rect x="35" y="494" width="330" height="235" rx="12" fill="#1E1E1E" stroke="#2C2C2C" stroke-width="1.5"/>
+  <text x="50" y="518" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="14" font-weight="bold">Spremljanje stanja &amp; Napredek</text>
+
+  <text x="50" y="540" fill="#03DAC6" font-family="Roboto, sans-serif" font-size="13" font-weight="bold">Stanje: RUNNING (60%)</text>
+
+  <!-- Progress Bar -->
+  <rect x="50" y="550" width="300" height="8" rx="4" fill="#333333"/>
+  <rect x="50" y="550" width="180" height="8" rx="4" fill="#03DAC6"/>
+
+  <text x="50" y="575" fill="#A0A0A0" font-family="Roboto, sans-serif" font-size="11">Dnevnik izvajanja:</text>
+
+  <!-- Terminal Box -->
+  <rect x="50" y="583" width="300" height="130" rx="6" fill="#0A0A0A"/>
+  <text x="58" y="600" fill="#00FF66" font-family="monospace" font-size="10">➔ Poslano OneTimeWorkRequest</text>
+  <text x="58" y="615" fill="#00FF66" font-family="monospace" font-size="10">   Stanje: ENQUEUED</text>
+  <text x="58" y="630" fill="#00FF66" font-family="monospace" font-size="10">   Stanje: RUNNING (Napredek: 60%)</text>
+  <text x="58" y="645" fill="#00FF66" font-family="monospace" font-size="10">   Obdelava poteka v ozadju...</text>
+  <text x="58" y="660" fill="#00FF66" font-family="monospace" font-size="10">✔ Uspešno shranjeno v SQLite bazo</text>
+</svg>
