@@ -1,3 +1,25 @@
 <resources>
-    <string name="app_name">WorkManagerDemo</string>
+    <string name="app_name">WorkManager Demo</string>
+    <string name="subtitle">Vreme v Mariboru, preneseno v ozadju</string>
+
+    <string name="button_one_time">1. Enkratno opravilo</string>
+    <string name="button_chain">2. Veriga opravil</string>
+    <string name="button_error">3. Napaka in ponovni poskus</string>
+    <string name="button_periodic">4. Periodično (15 min)</string>
+    <string name="button_cancel">Prekliči vse</string>
+
+    <string name="title_one_time_state">Opravilo</string>
+    <string name="title_periodic_state">Periodično opravilo</string>
+    <string name="state_none">Ni zagnano</string>
+    <string name="work_weather">Vreme</string>
+    <string name="work_advice">Nasvet</string>
+    <string name="detail_waiting">Čaka na internet</string>
+    <string name="detail_blocked">Čaka na prejšnje opravilo</string>
+    <string name="detail_retry">Neuspešni poskusi: %1$d, kmalu poskusi znova</string>
+    <string name="detail_next_run">Naslednji zagon okoli %1$s</string>
+
+    <string name="result_weather">Maribor: %1$.1f °C</string>
+    <string name="advice_cold">Mrzlo je, obleci jakno.</string>
+    <string name="advice_mild">Prijetno je, vzemi pulover.</string>
+    <string name="advice_warm">Toplo je, dovolj je majica.</string>
 </resources>
