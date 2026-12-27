@@ -10,7 +10,7 @@ Repozitorij vsebuje predstavitev knjižnice in demonstracijsko aplikacijo, ki v 
 
 ## Utemeljitev izbire
 
-Knjižnica je bila izbrana zaradi potrebe v lastni aplikaciji DayTracker, ki mora dnevno obvestilo prikazati tudi, ko je zaprta. Pri študiju še ni bila obravnavana.
+Knjižnica je bila izbrana zaradi potrebe v lastni aplikaciji DayTracker, ki mora dnevno obvestilo prikazati tudi, ko je zaprta.
 
 Običajna koda in korutine se izvajajo le, dokler teče proces aplikacije. WorkManager opravilo shrani v podatkovno bazo SQLite in ga preda sistemu, ki ga zažene, ko so izpolnjeni zahtevani pogoji.
 
