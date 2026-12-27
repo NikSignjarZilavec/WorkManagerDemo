@@ -15,11 +15,11 @@
     <string name="work_advice">Nasvet</string>
     <string name="detail_waiting">Čaka na internet</string>
     <string name="detail_blocked">Čaka na prejšnje opravilo</string>
-    <string name="detail_retry">Neuspešni poskusi: %1$d, kmalu poskusi znova</string>
+    <string name="detail_retry">Neuspešni poskusi: %1$d, sledi nov poskus</string>
     <string name="detail_next_run">Naslednji zagon okoli %1$s</string>
 
     <string name="result_weather">Maribor: %1$.1f °C</string>
-    <string name="advice_cold">Mrzlo je, obleci jakno.</string>
-    <string name="advice_mild">Prijetno je, vzemi pulover.</string>
+    <string name="advice_cold">Mrzlo je, oblecite jakno.</string>
+    <string name="advice_mild">Prijetno je, vzemite pulover.</string>
     <string name="advice_warm">Toplo je, dovolj je majica.</string>
 </resources>

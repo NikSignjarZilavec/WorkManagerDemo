@@ -1,25 +1,27 @@
 # Android WorkManager
 
-**WorkManager** je Googlova knjižnica (Android Jetpack) za opravila v ozadju, ki se morajo zanesljivo izvesti, tudi če uporabnik zapre aplikacijo ali znova zažene telefon.
+**WorkManager** je Googlova knjižnica iz zbirke Android Jetpack. Namenjena je opravilom v ozadju, ki se morajo zanesljivo izvesti, tudi če uporabnik zapre aplikacijo ali znova zažene napravo.
 
-Demo aplikacija v ozadju prenese trenutno temperaturo v Mariboru.
+Repozitorij vsebuje predstavitev knjižnice in demonstracijsko aplikacijo, ki v ozadju prenese trenutno temperaturo v Mariboru.
 
 | Veriga opravil | Brez interneta | Napaka |
 |:---:|:---:|:---:|
 | <img src="docs/chain.png" width="230" alt="Uspešna veriga opravil"> | <img src="docs/offline.png" width="230" alt="Opravilo čaka na internet"> | <img src="docs/error.png" width="230" alt="Izjema po dveh poskusih"> |
 
-## Zakaj WorkManager?
+## Utemeljitev izbire
 
-Izbral sem ga, ker sem v svoji aplikaciji DayTracker potreboval dnevno obvestilo, ki pride tudi, ko je aplikacija zaprta. Pri študiju ga še nismo obravnavali.
+Knjižnica je bila izbrana zaradi potrebe v lastni aplikaciji DayTracker, ki mora dnevno obvestilo prikazati tudi, ko je zaprta. Pri študiju še ni bila obravnavana.
 
-Navadna koda in korutine tečejo le, dokler teče proces aplikacije. WorkManager opravilo shrani v bazo SQLite in ga preda sistemu, ta pa ga zažene, ko so izpolnjeni pogoji.
+Običajna koda in korutine se izvajajo le, dokler teče proces aplikacije. WorkManager opravilo shrani v podatkovno bazo SQLite in ga preda sistemu, ki ga zažene, ko so izpolnjeni zahtevani pogoji.
+
+## Prednosti in slabosti
 
 | Prednosti | Slabosti |
 |---|---|
-| Opravilo preživi zaprtje aplikacije in ponovni zagon | Čas izvedbe ni natančen (za to je `AlarmManager`) |
-| Pogoji: internet, polnjenje, baterija … | Periodično največ na 15 minut |
-| Ponovni poskusi in veriženje opravil | Opravilo ima običajno na voljo največ 10 minut |
-| Stanje lahko spremljamo v živo | Prisilna ustavitev aplikacije zadrži opravila |
+| Opravilo se ohrani po zaprtju aplikacije in ponovnem zagonu naprave | Čas izvedbe ni natančen (za natančen čas je namenjen `AlarmManager`) |
+| Podpora pogojem, kot so internetna povezava, polnjenje in stanje baterije | Najkrajši interval periodičnega opravila je 15 minut |
+| Ponovni poskusi in veriženje opravil | Posamezno opravilo ima običajno na voljo največ 10 minut |
+| Sprotno spremljanje stanja opravil | Po prisilni ustavitvi aplikacije se opravila do njenega naslednjega zagona ne izvajajo |
 
 ## Osnovni podatki
 
@@ -30,8 +32,8 @@ Navadna koda in korutine tečejo le, dokler teče proces aplikacije. WorkManager
 | **Vzdrževanje** | Google, zadnja stabilna različica [2.12.0](https://developer.android.com/jetpack/androidx/releases/work) (23. 9. 2026) |
 | **Zadnja sprememba kode** | 21. 12. 2026 ([zgodovina](https://github.com/androidx/androidx/commits/androidx-main/work)) |
 | **Razvijalci** | približno 2.150 za celoten repozitorij [AndroidX](https://github.com/androidx/androidx), katerega del je WorkManager |
-| **Časovna zahtevnost** | dodajanje opravila je nekaj vpisov v indeksirano bazo, ocena O(log n) za n shranjenih opravil; trajanje je odvisno od opravila |
-| **Prostorska zahtevnost** | O(n) za n opravil; knjižnica (AAR) 1,3 MB, baza v tem demu približno 0,5 MB |
+| **Časovna zahtevnost** | dodajanje opravila obsega nekaj vpisov v indeksirano bazo, ocena je O(log n) za n shranjenih opravil; trajanje izvedbe je odvisno od opravila |
+| **Prostorska zahtevnost** | O(n) za n opravil; velikost knjižnice (AAR) je 1,3 MB, baze v demonstracijski aplikaciji pa približno 0,5 MB |
 
 *Podatki so bili preverjeni 27. 12. 2026.*
 
@@ -45,7 +47,7 @@ Navadna koda in korutine tečejo le, dokler teče proces aplikacije. WorkManager
 6. dnevno obvestilo s povzetkom
 7. pošiljanje dnevnikov napak in analitike
 
-## Kako deluje
+## Delovanje
 
 **1. Opravilo** ([WeatherWorker.kt](app/src/main/java/com/example/workmanagerdemo/WeatherWorker.kt), poenostavljeno)
 
@@ -70,40 +72,40 @@ val request = OneTimeWorkRequestBuilder<WeatherWorker>()
 WorkManager.getInstance(context).enqueue(request)
 ```
 
-**Stanja:** `ENQUEUED` (čaka) → `RUNNING` → `SUCCEEDED` / `FAILED` / `CANCELLED`. Drugo opravilo v verigi je do konca prvega `BLOCKED`.
+**Stanja opravila:** `ENQUEUED` (čaka) → `RUNNING` (se izvaja) → `SUCCEEDED` (uspešno) / `FAILED` (neuspešno) / `CANCELLED` (preklicano). Drugo opravilo v verigi je do zaključka prvega v stanju `BLOCKED`.
 
 ## Navodila za uporabo
 
-1. Kloniraj repozitorij, ga odpri v Android Studiu in zaženi (Android 7.0 ali novejši).
+1. Klonirajte repozitorij, ga odprite v okolju Android Studio in zaženite aplikacijo (Android 7.0 ali novejši).
 
    ```
    git clone https://github.com/NikSignjarZilavec/WorkManagerDemo.git
    ```
 
-2. Preizkusi gumbe:
+2. Preizkusite posamezne funkcionalnosti:
 
-| Gumb | Kaj pokaže |
+| Gumb | Prikazana funkcionalnost |
 |---|---|
 | **1. Enkratno opravilo** | prenos temperature v ozadju |
 | **2. Veriga opravil** | `WeatherWorker` preda temperaturo opravilu `AdviceWorker`, ta pripravi nasvet |
-| **3. Napaka in ponovni poskus** | napačen naslov sproži izjemo |
-| **4. Periodično (15 min)** | opravilo, ki se ponavlja |
+| **3. Napaka in ponovni poskus** | neveljaven naslov sproži izjemo, sledi ponovni poskus |
+| **4. Periodično (15 min)** | opravilo, ki se samodejno ponavlja |
 | **Prekliči vse** | preklic vseh opravil |
 
-**Dokaz zanesljivosti:** vklopi način letala, pritisni gumb 1 in zapri aplikacijo. Izklopi način letala in jo po nekaj sekundah znova odpri: opravilo se je medtem izvedlo.
+**Preizkus zanesljivosti:** vklopite način letala, pritisnite prvi gumb in zaprite aplikacijo. Nato izklopite način letala in aplikacijo po nekaj sekundah znova odprite. Opravilo se je medtem izvedlo v ozadju.
 
-## Izjeme
+## Obravnava izjem
 
 | Primer | Obravnava |
 |---|---|
-| Ni povezave | ni napaka, opravilo počaka na internet |
+| Ni internetne povezave | ne velja za napako, opravilo počaka na povezavo |
 | Napaka omrežja (`IOException`, npr. `UnknownHostException`) | `Result.retry()`, po drugem poskusu `Result.failure()` z opisom |
 | Neujeta izjema v opravilu | aplikacija se ne sesuje, WorkManager opravilo označi kot `FAILED` |
 | Neuspeh v verigi | naslednja opravila se ne izvedejo |
 
 ## Uporaba v lastnem projektu
 
-V svoji aplikaciji **DayTracker**, ki beleži obiskane kraje, WorkManager uporabljam za **dnevni povzetek**. Vsak dan okoli 21. ure opravilo prebere današnje obiske iz baze in prikaže obvestilo, tudi če je aplikacija zaprta.
+V aplikaciji **DayTracker**, ki beleži obiskane kraje, WorkManager skrbi za **dnevni povzetek**. Ko je ta možnost v nastavitvah vklopljena, opravilo vsak dan okoli 21. ure iz baze prebere obiske tekočega dne. Če obiski obstajajo, prikaže obvestilo, tudi ko je aplikacija zaprta.
 
 ```kotlin
 val request = PeriodicWorkRequestBuilder<DailySummaryWorker>(1, TimeUnit.DAYS)
