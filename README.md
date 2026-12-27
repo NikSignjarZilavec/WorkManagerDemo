@@ -26,7 +26,7 @@ Navadna koda in korutine tečejo le, dokler teče proces aplikacije. WorkManager
 | | |
 |---|---|
 | **Licenca** | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
-| **Uporabniki** | približno 90.000 aplikacij, med najbolj priljubljenimi 82 % ([AppBrain](https://appbrain.com/stats/libraries/details/android.work/android-workmanager)) |
+| **Uporabniki** | več kot 200.000 aplikacij, med najbolj priljubljenimi 86 % ([AppBrain](https://appbrain.com/stats/libraries/details/android.work/android-workmanager)) |
 | **Vzdrževanje** | Google, zadnja stabilna različica [2.12.0](https://developer.android.com/jetpack/androidx/releases/work) (23. 9. 2026) |
 | **Zadnja sprememba kode** | 21. 12. 2026 ([zgodovina](https://github.com/androidx/androidx/commits/androidx-main/work)) |
 | **Razvijalci** | približno 2.150 za celoten repozitorij [AndroidX](https://github.com/androidx/androidx), katerega del je WorkManager |
