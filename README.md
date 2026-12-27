@@ -10,6 +10,8 @@ Demo aplikacija v ozadju prenese trenutno temperaturo v Mariboru.
 
 ## Zakaj WorkManager?
 
+Izbral sem ga, ker sem v svoji aplikaciji DayTracker potreboval dnevno obvestilo, ki pride tudi, ko je aplikacija zaprta. Pri študiju ga še nismo obravnavali.
+
 Navadna koda in korutine tečejo le, dokler teče proces aplikacije. WorkManager opravilo shrani v bazo SQLite in ga preda sistemu, ta pa ga zažene, ko so izpolnjeni pogoji.
 
 | Prednosti | Slabosti |
